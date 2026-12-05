@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesan Klotok — Taxi Mentaya Seberang</title>
+<meta name="description" content="Isi formulir pemesanan klotok penyeberangan, paket PP Bandara, atau singgah kuliner.">
+<meta name="theme-color" content="#0b5a62">
+<meta property="og:title" content="Pesan Klotok — Taxi Mentaya Seberang">
+<meta property="og:description" content="Isi formulir pemesanan klotok penyeberangan, paket PP Bandara, atau singgah kuliner.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script>try{var t=JSON.parse(localStorage.getItem('tm_theme'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+</head><body data-page="pesan">
+<a class="skip-link" href="#main">Lewati ke konten</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Taxi Mentaya Seberang — beranda">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-2.5 4.2a2 2 0 0 1-1.7 1H7.2a2 2 0 0 1-1.7-1z"/><path d="M7 15V9.5h9V15M10 9.5V6h3"/></svg></span>
+      <span>Taxi Mentaya<small>Persatuan Seberang · Sampit</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama"><a class="nav-link" href="index.html">Beranda</a><a class="nav-link" href="index.html#layanan">Layanan</a><a class="nav-link" href="pesan.html" aria-current="page">Pesan Klotok</a><a class="nav-link" href="armada.html">Jadwal Giliran</a><a class="nav-link" href="pembayaran.html">Cek Booking</a><a class="nav-link" id="authLink" href="akun.html">Masuk / Daftar</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema terang/gelap"><span class="sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header><section class="page-hero"><div class="container">
+  <p class="breadcrumb"><a href="index.html">Beranda</a> / Pesan klotok</p>
+  <h1>Pesan klotok</h1><p>Lengkapi formulir di bawah. Tarif dan klotok bertugas dihitung otomatis.</p></div></section>
+<main id="main" class="section">
+<div class="container">
+  <div id="ticketArea" hidden></div>
+  <div id="formArea" class="layout-2">
+    <form id="bookForm" class="stack" style="--stack:1.5rem" novalidate>
+      <div id="autofill"></div><div id="boatNote"></div>
+      <fieldset class="legend-box"><legend>1. Pilih layanan</legend><div class="choice-grid" id="layananChoices" role="radiogroup" aria-label="Layanan"></div></fieldset>
+      <fieldset class="legend-box"><legend>2. Penumpang &amp; jadwal</legend>
+        <div class="form-grid">
+          <div class="field"><span class="label" id="jLabel">Jumlah penumpang <span class="req">*</span></span>
+            <div class="stepper"><button type="button" data-step="-1" aria-label="Kurangi penumpang">−</button><input id="jumlah" type="number" min="1" max="12" inputmode="numeric" aria-labelledby="jLabel"><button type="button" data-step="1" aria-label="Tambah penumpang">+</button></div>
+            <span class="hint" id="minInfo"></span></div>
+          <div class="field"><label for="klotok">Klotok bertugas</label><select id="klotok"></select><span class="hint">Hanya klotok berstatus siap yang muat jumlah penumpang Anda.</span></div>
+          <div class="field"><label for="tanggal">Tanggal berangkat</label><input type="date" id="tanggal"></div>
+          <div class="field"><label for="jam">Jam berangkat</label><select id="jam"></select></div>
+          <label class="check full" id="kulinerWrap"><input type="checkbox" id="kuliner"><span><b>Tambah paket singgah kuliner</b> (+Rp 75.000)<br><small class="muted">Singgah di rumah makan atau wisata kuliner tepi sungai.</small></span></label>
+          <div class="field full" id="rmWrap" hidden><label for="rm">Tempat singgah <span class="req">*</span></label><select id="rm"></select></div>
+        </div>
+      </fieldset>
+      <fieldset class="legend-box"><legend>3. Data pemesan</legend>
+        <div class="form-grid">
+          <div class="field"><label for="nama">Nama pemesan <span class="req">*</span></label><input type="text" id="nama" autocomplete="name"></div>
+          <div class="field"><label for="wa">Nomor WhatsApp <span class="req">*</span></label><input type="tel" id="wa" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx"><span class="hint">Konfirmasi dikirim ke nomor ini.</span></div>
+          <div class="field full"><label for="catatan">Catatan jemput <span class="hint">(opsional)</span></label><textarea id="catatan" rows="3" placeholder="Contoh: jemput di Dermaga Icon Jelawat, lanjut singgah rumah makan tepi sungai."></textarea></div>
+        </div>
+      </fieldset>
+      <fieldset class="legend-box"><legend>4. Metode pembayaran</legend><div class="choice-grid" id="metodeChoices" role="radiogroup" aria-label="Metode pembayaran"></div></fieldset>
+      <div class="btn-row"><button class="btn btn-accent" type="submit">Kirim pesanan</button><a class="btn btn-ghost" href="index.html">Batal</a></div>
+    </form>
+    <aside class="card summary sticky" aria-label="Ringkasan pesanan" aria-live="polite">
+      <p class="eyebrow">Ringkasan</p><h2 class="card-title">Ringkasan pesanan</h2>
+      <dl><dt>Layanan</dt><dd id="sLayanan">–</dd><dt>Penumpang</dt><dd id="sJumlah">–</dd><dt>Tarif</dt><dd id="sTarif">–</dd><dt>Paket kuliner</dt><dd id="sKuliner">–</dd><dt>Jadwal</dt><dd id="sJam">–</dd><dt>Klotok</dt><dd id="sKlotok">–</dd></dl>
+      <div class="total"><span>Total bayar</span><b id="sTotal">Rp 0</b></div>
+      <p class="hint" style="margin-top:.75rem">Pembayaran dilakukan lewat kanal eksternal setelah pesanan dibuat.</p>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2>Persatuan Taxi Mentaya Seberang</h2>
+        <p>Sistem Informasi Pemesanan dan Pengelolaan Terpadu klotok penyeberangan dan wisata air Sungai Mentaya, Sampit.</p>
+        <p>Jam operasional <b>05.00–22.00</b> · WhatsApp <b data-wa>0812-xxxx-xxxx</b></p>
+      </div>
+      <div>
+        <h2>Menu</h2>
+        <ul><li><a href="pesan.html">Pesan klotok</a></li><li><a href="armada.html">Jadwal &amp; giliran armada</a></li><li><a href="pembayaran.html">Pembayaran &amp; cek booking</a></li><li><a href="akun.html">Masuk / daftar</a></li><li><a href="admin.html">Area pengurus</a></li></ul>
+      </div>
+      <div>
+        <h2>Keselamatan</h2>
+        <ul><li>Setiap klotok dilengkapi jaket pelampung</li><li>Armada resmi anggota persatuan</li><li>Berangkat sesuai urutan giliran</li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Persatuan Taxi Mentaya Seberang. Prototipe SKPL-TMS01.</span>
+      <span>Proyek 2 SKPL, Jurusan Sistem Informasi UNDA · Kelompok 5: Nur Adila, Sri Haryati, Dani Ariyanto</span>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
